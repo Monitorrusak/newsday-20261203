@@ -196,7 +196,7 @@ $g.Clear((C '#0f1420'))
 # header
 Text 'WORLD NEWS IN ONE PICTURE' (F 19 'Bold') '#f5c242' 24 20 980 30 | Out-Null
 Text 'Thursday, 3 December 2026' (F 62 'Bold') '#ffffff' 18 44 990 80 | Out-Null
-Text 'Six stories from the day' (F 22) '#aeb6c4' 26 122 600 32 | Out-Null
+Text "Six of the day's top stories, at a glance" (F 24) '#c3cad6' 26 120 900 34 | Out-Null
 
 $panels = @(
   @{ tag = "UKRAINE  $dot  WAR";      color = '#c0392b'; icon = 'Icon-KyivMall'
@@ -236,8 +236,8 @@ for ($i = 0; $i -lt $panels.Count; $i++) {
   # headline
   Text $p.head (F 31 'Bold') '#14171f' ($x + 14) ($y + 44) ($pw - 24) 84 | Out-Null
   # picture and detail
-  & $p.icon ($x + 14) ($y + 130)
-  Text $p.body (F 19) '#3a3f4a' ($x + 148) ($y + 136) ($pw - 162) 116 | Out-Null
+  & $p.icon ($x + 14) ($y + 134)
+  Text $p.body (F 21) '#323743' ($x + 148) ($y + 136) ($pw - 160) 120 | Out-Null
 }
 
 # footer
