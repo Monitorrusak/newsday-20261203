@@ -283,17 +283,25 @@ function Scene-Venezuela {
   for ($k = 0; $k -lt 8; $k++) { Oval '#ffffff' (172 + $k * 2.4) (12.5 - [Math]::Sin($k * 0.45) * 1.6) 1.3 1.3 }
 }
 
-function Scene-Debt {
-  Rect '#eee6f3' 0 0 200 70
-  Rect '#6c5a7c' 98 10 4 44; Rect '#6c5a7c' 80 52 40 5
-  $g.DrawLine((P '#6c5a7c' 2.2), 60, 18, 140, 14)
-  $g.DrawLine((P '#8a7a99' 1), 60, 18, 52, 34); $g.DrawLine((P '#8a7a99' 1), 60, 18, 68, 34)
-  $g.DrawLine((P '#8a7a99' 1), 140, 14, 132, 30); $g.DrawLine((P '#8a7a99' 1), 140, 14, 148, 30)
-  Rect '#6c5a7c' 50 34 20 2; Rect '#6c5a7c' 130 30 20 2
-  Oval '#e6b422' 53 28 7 6; Oval '#e6b422' 60 28 7 6; Oval '#d4a017' 56 24 7 6
-  FlagV 134 22 12 8 @('#0055a4','#ffffff','#ef4135')
-  FlagH 52 8 14 9 @('#00209f','#d21034')
-  Text '1825' (F 12 'Bold' 'Georgia') '#4a3a5c' 154 2 46 16 | Out-Null
+# A Regency country house beside a screen with a play button: a period drama arriving on streaming.
+function Scene-Austen {
+  Rect '#f6e4ea' 0 0 200 70
+  Oval '#f3c9d4' 8 30 60 40; Oval '#f3c9d4' 150 34 70 40
+  Rect '#b9cba2' 0 52 200 18
+  # the house: wings, a centre block with a pediment, columns and windows
+  Rect '#e3d3bb' 28 30 74 23
+  Rect '#d6c3a6' 52 24 26 29
+  Poly '#bfa988' @(49,24, 65,13, 81,24)
+  Rect '#8c7a62' 26 28 78 3
+  for ($i = 0; $i -lt 4; $i++) { Rect '#f7efe2' (54 + $i * 6.4) 27 2.4 26 }
+  foreach ($wx in @(32, 41, 84, 93)) { Rect '#7d8fa3' $wx 35 5 7; Rect '#7d8fa3' $wx 45 5 6 }
+  Rect '#6e5a44' 62 43 6 10
+  # the screen
+  Rect '#3b3f48' 143 40 8 5; Rect '#3b3f48' 134 45 26 2.5
+  Rect '#1b1e25' 116 6 62 35
+  Rect '#2b303b' 119 9 56 29
+  Oval '#c2255c' 136 13 22 22
+  Poly '#ffffff' @(143.5,18, 143.5,30, 153,24)
 }
 
 # ---------------------------------------------------------------- content
@@ -350,9 +358,9 @@ $small = @(
   @{ n = 12; scene = 'Venezuela'; tag = "AMERICAS $dot POLITICS"; color = '#a3263a'; badge = 'EXILE'
      head = "Venezuela's Gonz$([char]0x00E1)lez says he is going home"; body = 'Opposition leader and disputed president announces return from Spain.'
      src = 'STRAITS TIMES'; st = 'REPORTED' },
-  @{ n = 13; scene = 'Debt'; tag = "FRANCE $dot HAITI"; color = '#5b3f7a'; badge = '134' + [char]0x2013 + '0'
-     head = "French MPs back review of Haiti's 1825 debt"; body = 'Joint committee to weigh restitution of the independence indemnity; Senate next.'
-     src = 'HAITIAN TIMES'; st = 'REPORTED' }
+  @{ n = 13; scene = 'Austen'; tag = "ENTERTAINMENT $dot TV"; color = '#b0306a'; badge = '6 EPISODES'
+     head = 'Netflix premieres Pride and Prejudice'; body = 'Emma Corrin and Jack Lowden lead the six-part Austen series, out worldwide.'
+     src = "VARIETY $dot TVLINE"; st = 'CONFIRMED' }
 )
 
 $also = @(
@@ -360,16 +368,16 @@ $also = @(
   @(15, 'UKRAINE', 'Wednesday''s nationwide toll raised to 24', 'AP'),
   @(16, 'MEXICO', '4 State of Mexico mayors held in graft sweep', 'BLOOMBERG'),
   @(17, 'SERBIA', '2 Russians held in crypto laundering raid', 'AP'),
-  @(18, 'CHINA', 'Kim tours Tianjin port before leaving', 'REUTERS'),
+  @(18, 'FRANCE', "MPs back review of Haiti's 1825 debt, 134$([char]0x2013)0", 'HAITIAN TIMES'),
   @(19, 'CLIMATE', "28 Nov hottest daily anomaly: +2.30${deg}C", 'COPERNICUS'),
-  @(20, 'SPACE', 'Clipper calibrates magnetometer on Earth''s field', 'NASA'),
-  @(21, 'US', 'Huang: Nvidia "complied with all" export laws', 'NPR')
+  @(20, 'STREAMING', "IShowSpeed posts 'The Return to Asia' trailer", 'ROLLING OUT'),
+  @(21, 'TELEVISION', "'Law & Order: SVU' airs its fall finale", 'TVLINE')
 )
 
 $pins = @(
   @(1, 30.5, 50.4), @(3, 46.7, 24.7), @(4, 117.2, 39.1), @(5, 77.2, 28.6), @(6, -77.0, 38.9),
   @(7, -25.0, 10.0), @(8, 85.3, 27.7), @(9, -72.3, 18.5), @(10, 12.6, 55.7), @(11, 38.7, 9.0),
-  @(12, -66.9, 10.5), @(13, 2.35, 48.9)
+  @(12, -66.9, 10.5)
 )
 
 # ---------------------------------------------------------------- page
@@ -487,7 +495,7 @@ Land @(114,-22, 122,-17, 130,-12, 137,-12, 142,-11, 146,-19, 153,-26, 150,-37, 1
 Land @(-5,50, 1,51, -2,56, -5,58, -6,55)
 Land @(44,-25, 50,-15, 49,-12, 44,-17)
 Land @(130,31, 136,34, 141,38, 142,43, 140,41, 135,35, 130,33)
-$offsets = @{ 1 = @(4, -3); 10 = @(-4, -6); 13 = @(-7, 2) }
+$offsets = @{ 1 = @(4, -3); 10 = @(-4, -6) }
 foreach ($p in $pins) {
   $pt = MapPt $p[1] $p[2]
   $dx = 0; $dy = 0
@@ -495,7 +503,7 @@ foreach ($p in $pins) {
   $colr = if ($p[0] -le 3) { '#b3261e' } else { '#141c2e' }
   NumDot $p[0] ($pt.X + $dx - 6) ($pt.Y + $dy - 6) 6 $colr
 }
-Text "#2 is global: Copernicus data for the whole planet." (F 8.5) $muted ($mx0 + 4) ($my0 + $mph - 14) ($mpw - 8) 12 | Out-Null
+Text "#2 and #13 are worldwide: climate data, a streaming release." (F 8.5) $muted ($mx0 + 4) ($my0 + $mph - 14) ($mpw - 8) 12 | Out-Null
 
 # also on Thursday
 $ax = $m + $mw + $gap
