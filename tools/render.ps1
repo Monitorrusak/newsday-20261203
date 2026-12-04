@@ -371,7 +371,7 @@ $also = @(
   @(18, 'FRANCE', "MPs back review of Haiti's 1825 debt, 134$([char]0x2013)0", 'HAITIAN TIMES'),
   @(19, 'CLIMATE', "28 Nov hottest daily anomaly: +2.30${deg}C", 'COPERNICUS'),
   @(20, 'STREAMING', "IShowSpeed posts 'The Return to Asia' trailer", 'ROLLING OUT'),
-  @(21, 'TELEVISION', "'Law & Order: SVU' airs its fall finale", 'TVLINE')
+  @(21, 'IRAN', "Guards say oil tanker hit a sea mine in Hormuz", 'REUTERS')
 )
 
 $pins = @(
@@ -388,7 +388,7 @@ $g.Clear((C $paper))
 # header
 Rect $navy 0 0 $W 112
 Text 'WORLD NEWS IN ONE PICTURE' (F 13 'Bold') '#f5c242' 14 10 400 18 | Out-Null
-Text "21 STORIES $dot 19 COUNTRIES $dot EVERY STORY SOURCED AND DATED 3 DEC" (F 11 'Bold') '#9fb0cc' 500 12 512 16 'Far' | Out-Null
+Text "21 STORIES $dot 20 COUNTRIES $dot EVERY STORY SOURCED AND DATED 3 DEC" (F 11 'Bold') '#9fb0cc' 500 12 512 16 'Far' | Out-Null
 Text 'Thursday 3 December 2026' (F 50 'Bold' 'Georgia') '#ffffff' 10 26 1000 60 | Out-Null
 Text "Missile kills 4 at Kyiv mall $dot November tops 2${deg}C $dot Houthis kill Syrian officers in Saudi Arabia $dot Kim leaves China $dot India backs an 850-seat house" (F 13.5) '#c9d2e3' 14 86 1000 20 | Out-Null
 
